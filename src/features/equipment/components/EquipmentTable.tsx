@@ -2,9 +2,10 @@ import type { Equipment } from '../types/equipment.types';
 
 interface EquipmentTableProps {
   equipment: Equipment[];
+  emptyMessage: string;
 }
 
-export function EquipmentTable({ equipment }: EquipmentTableProps) {
+export function EquipmentTable({ equipment, emptyMessage }: EquipmentTableProps) {
   return (
     <div className="table-scroll">
       <table className="equipment-table" aria-label="Equipment">
@@ -21,28 +22,36 @@ export function EquipmentTable({ equipment }: EquipmentTableProps) {
           </tr>
         </thead>
         <tbody>
-          {equipment.map((item) => (
-            <tr key={item.id}>
-              <td>
-                <span className="equipment-name">{item.name}</span>
-              </td>
-              <td>{item.type}</td>
-              <td>{item.manufacturer}</td>
-              <td>{item.model}</td>
-              <td>{item.serial_number}</td>
-              <td>{item.tag}</td>
-              <td>{item.location}</td>
-              <td>
-                <span className="equipment-status">
-                  <span
-                    className={`equipment-status__indicator equipment-status__indicator--${item.status.toLowerCase()}`}
-                    aria-hidden="true"
-                  />
-                  {item.status}
-                </span>
+          {equipment.length === 0 ? (
+            <tr>
+              <td className="equipment-table__empty" colSpan={8} role="status">
+                {emptyMessage}
               </td>
             </tr>
-          ))}
+          ) : (
+            equipment.map((item) => (
+              <tr key={item.id}>
+                <td>
+                  <span className="equipment-name">{item.name}</span>
+                </td>
+                <td>{item.type}</td>
+                <td>{item.manufacturer}</td>
+                <td>{item.model}</td>
+                <td>{item.serial_number}</td>
+                <td>{item.tag}</td>
+                <td>{item.location}</td>
+                <td>
+                  <span className="equipment-status">
+                    <span
+                      className={`equipment-status__indicator equipment-status__indicator--${item.status.toLowerCase()}`}
+                      aria-hidden="true"
+                    />
+                    {item.status}
+                  </span>
+                </td>
+              </tr>
+            ))
+          )}
         </tbody>
       </table>
     </div>
