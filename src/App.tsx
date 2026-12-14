@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import { EquipmentTable } from './features/equipment/components/EquipmentTable';
 import { fetchEquipment } from './features/equipment/services/equipment.service';
-import type { Equipment } from './features/equipment/types/equipment.types';
+import type { Equipment, EquipmentType } from './features/equipment/types/equipment.types';
 
 function App() {
   const [equipment, setEquipment] = useState<Equipment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selectedType, setSelectedType] = useState<EquipmentType | ''>('');
+  const [selectedManufacturer, setSelectedManufacturer] = useState('');
 
   useEffect(() => {
     let isMounted = true;
@@ -35,6 +37,15 @@ function App() {
     };
   }, []);
 
+  const manufacturers =
+    equipment === null ? [] : Array.from(new Set(equipment.map((item) => item.manufacturer)));
+  const visibleEquipment =
+    equipment?.filter(
+      (item) =>
+        (selectedType === '' || item.type === selectedType) &&
+        (selectedManufacturer === '' || item.manufacturer === selectedManufacturer),
+    ) ?? [];
+
   return (
     <>
       <header className="app-header">
@@ -56,14 +67,17 @@ function App() {
         ) : (
           <section className="equipment-panel" aria-label="Equipment inventory">
             <div className="filter-bar" aria-label="Equipment filters">
-              <label className="filter-control filter-control--tag">
-                <span>Tag</span>
-                <input type="search" placeholder="Search by tag, e.g. TAG-0001" disabled />
-              </label>
-
               <label className="filter-control filter-control--type">
                 <span>Type</span>
-                <select defaultValue="" disabled>
+                <select
+                  value={selectedType}
+                  onChange={(event) => {
+                    const value = event.currentTarget.value;
+                    if (value === '' || value === 'Server' || value === 'Switch') {
+                      setSelectedType(value);
+                    }
+                  }}
+                >
                   <option value="">All types</option>
                   <option value="Server">Server</option>
                   <option value="Switch">Switch</option>
@@ -72,9 +86,12 @@ function App() {
 
               <label className="filter-control filter-control--manufacturer">
                 <span>Manufacturer</span>
-                <select defaultValue="" disabled>
+                <select
+                  value={selectedManufacturer}
+                  onChange={(event) => setSelectedManufacturer(event.currentTarget.value)}
+                >
                   <option value="">All manufacturers</option>
-                  {[...new Set(equipment.map((item) => item.manufacturer))].map((manufacturer) => (
+                  {manufacturers.map((manufacturer) => (
                     <option key={manufacturer} value={manufacturer}>
                       {manufacturer}
                     </option>
@@ -83,11 +100,18 @@ function App() {
               </label>
 
               <span className="result-count">
-                {equipment.length} {equipment.length === 1 ? 'result' : 'results'}
+                {visibleEquipment.length} of {equipment.length} items shown
               </span>
             </div>
 
-            <EquipmentTable equipment={equipment} />
+            <EquipmentTable
+              equipment={visibleEquipment}
+              emptyMessage={
+                equipment.length === 0
+                  ? 'No equipment records available.'
+                  : 'No equipment matches the selected filters.'
+              }
+            />
           </section>
         )}
       </main>
