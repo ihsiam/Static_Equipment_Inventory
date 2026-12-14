@@ -1,100 +1,96 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
-import heroImg from './assets/hero.png';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
+import { EquipmentTable } from './features/equipment/components/EquipmentTable';
+import { fetchEquipment } from './features/equipment/services/equipment.service';
+import type { Equipment } from './features/equipment/types/equipment.types';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [equipment, setEquipment] = useState<Equipment[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadEquipment() {
+      try {
+        const data = await fetchEquipment();
+        if (isMounted) {
+          setEquipment(data);
+        }
+      } catch (loadError) {
+        if (isMounted) {
+          setError(
+            loadError instanceof Error
+              ? loadError.message
+              : 'An unexpected error occurred while loading equipment.',
+          );
+        }
+      }
+    }
+
+    void loadEquipment();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
-        </button>
-      </section>
+      <header className="app-header">
+        <div className="app-header__title">Equipment inventory</div>
+      </header>
 
-      <div className="ticks"></div>
+      <main className="page-content">
+        <h1 className="page-title">Equipment</h1>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        {error ? (
+          <section className="state-message state-message--error" role="alert">
+            <h2>Unable to load equipment</h2>
+            <p>{error}</p>
+          </section>
+        ) : equipment === null ? (
+          <section className="state-message" role="status" aria-live="polite">
+            Loading equipment…
+          </section>
+        ) : (
+          <section className="equipment-panel" aria-label="Equipment inventory">
+            <div className="filter-bar" aria-label="Equipment filters">
+              <label className="filter-control filter-control--tag">
+                <span>Tag</span>
+                <input type="search" placeholder="Search by tag, e.g. TAG-0001" disabled />
+              </label>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+              <label className="filter-control filter-control--type">
+                <span>Type</span>
+                <select defaultValue="" disabled>
+                  <option value="">All types</option>
+                  <option value="Server">Server</option>
+                  <option value="Switch">Switch</option>
+                </select>
+              </label>
+
+              <label className="filter-control filter-control--manufacturer">
+                <span>Manufacturer</span>
+                <select defaultValue="" disabled>
+                  <option value="">All manufacturers</option>
+                  {[...new Set(equipment.map((item) => item.manufacturer))].map((manufacturer) => (
+                    <option key={manufacturer} value={manufacturer}>
+                      {manufacturer}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <span className="result-count">
+                {equipment.length} {equipment.length === 1 ? 'result' : 'results'}
+              </span>
+            </div>
+
+            <EquipmentTable equipment={equipment} />
+          </section>
+        )}
+      </main>
     </>
   );
 }
