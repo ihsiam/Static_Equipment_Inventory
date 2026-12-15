@@ -8,6 +8,7 @@ import type { Equipment, EquipmentType } from './features/equipment/types/equipm
 function App() {
   const [equipment, setEquipment] = useState<Equipment[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tagSearch, setTagSearch] = useState('');
   const [selectedType, setSelectedType] = useState<EquipmentType | ''>('');
   const [selectedManufacturer, setSelectedManufacturer] = useState('');
   const [selectedEquipment, setSelectedEquipment] = useState<Equipment | null>(null);
@@ -66,9 +67,11 @@ function App() {
 
   const manufacturers =
     equipment === null ? [] : Array.from(new Set(equipment.map((item) => item.manufacturer)));
+  const normalizedTagSearch = tagSearch.trim().toLowerCase();
   const visibleEquipment =
     equipment?.filter(
       (item) =>
+        (normalizedTagSearch === '' || item.tag.toLowerCase().includes(normalizedTagSearch)) &&
         (selectedType === '' || item.type === selectedType) &&
         (selectedManufacturer === '' || item.manufacturer === selectedManufacturer),
     ) ?? [];
@@ -94,6 +97,16 @@ function App() {
         ) : (
           <section className="equipment-panel" aria-label="Equipment inventory">
             <div className="filter-bar" aria-label="Equipment filters">
+              <label className="filter-control filter-control--tag">
+                <span>Tag</span>
+                <input
+                  type="search"
+                  value={tagSearch}
+                  onChange={(event) => setTagSearch(event.currentTarget.value)}
+                  placeholder="Search by tag, e.g. TAG-0001"
+                />
+              </label>
+
               <label className="filter-control filter-control--type">
                 <span>Type</span>
                 <select
