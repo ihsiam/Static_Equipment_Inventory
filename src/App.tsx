@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './App.css';
+import { EquipmentDetailPanel } from './features/equipment/components/EquipmentDetailPanel';
 import { EquipmentTable } from './features/equipment/components/EquipmentTable';
 import { fetchEquipment } from './features/equipment/services/equipment.service';
 import type { Equipment, EquipmentType } from './features/equipment/types/equipment.types';
@@ -9,6 +10,8 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [selectedType, setSelectedType] = useState<EquipmentType | ''>('');
   const [selectedManufacturer, setSelectedManufacturer] = useState('');
+  const [selectedEquipment, setSelectedEquipment] = useState<Equipment | null>(null);
+  const selectedEquipmentButton = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -37,6 +40,30 @@ function App() {
     };
   }, []);
 
+  const closeDetailPanel = useCallback(() => {
+    setSelectedEquipment(null);
+    requestAnimationFrame(() => {
+      if (selectedEquipmentButton.current?.isConnected) {
+        selectedEquipmentButton.current.focus();
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    if (selectedEquipment === null) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        closeDetailPanel();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedEquipment, closeDetailPanel]);
+
   const manufacturers =
     equipment === null ? [] : Array.from(new Set(equipment.map((item) => item.manufacturer)));
   const visibleEquipment =
@@ -48,11 +75,11 @@ function App() {
 
   return (
     <>
-      <header className="app-header">
+      <header className="app-header" inert={selectedEquipment !== null}>
         <div className="app-header__title">Equipment inventory</div>
       </header>
 
-      <main className="page-content">
+      <main className="page-content" inert={selectedEquipment !== null}>
         <h1 className="page-title">Equipment</h1>
 
         {error ? (
@@ -111,10 +138,18 @@ function App() {
                   ? 'No equipment records available.'
                   : 'No equipment matches the selected filters.'
               }
+              onSelectEquipment={(item, button) => {
+                selectedEquipmentButton.current = button;
+                setSelectedEquipment(item);
+              }}
             />
           </section>
         )}
       </main>
+
+      {selectedEquipment !== null && (
+        <EquipmentDetailPanel equipment={selectedEquipment} onClose={closeDetailPanel} />
+      )}
     </>
   );
 }

@@ -3,9 +3,14 @@ import type { Equipment } from '../types/equipment.types';
 interface EquipmentTableProps {
   equipment: Equipment[];
   emptyMessage: string;
+  onSelectEquipment: (equipment: Equipment, button: HTMLButtonElement) => void;
 }
 
-export function EquipmentTable({ equipment, emptyMessage }: EquipmentTableProps) {
+export function EquipmentTable({
+  equipment,
+  emptyMessage,
+  onSelectEquipment,
+}: EquipmentTableProps) {
   return (
     <div className="table-scroll">
       <table className="equipment-table" aria-label="Equipment">
@@ -32,7 +37,15 @@ export function EquipmentTable({ equipment, emptyMessage }: EquipmentTableProps)
             equipment.map((item) => (
               <tr key={item.id}>
                 <td>
-                  <span className="equipment-name">{item.name}</span>
+                  <button
+                    className="equipment-name-button"
+                    type="button"
+                    aria-label={`View details for ${item.name}`}
+                    aria-haspopup="dialog"
+                    onClick={(event) => onSelectEquipment(item, event.currentTarget)}
+                  >
+                    {item.name}
+                  </button>
                 </td>
                 <td>{item.type}</td>
                 <td>{item.manufacturer}</td>
