@@ -1,3 +1,4 @@
+import type { PoolClient } from 'pg';
 import pool from '../config/database.js';
 
 const manufacturers = ['Dell', 'HPE', 'Cisco', 'Lenovo', 'Juniper'];
@@ -23,12 +24,15 @@ const switchModels = ['Catalyst 9300', 'Nexus 9000', 'Aruba 2930F', 'EX4300', 'C
 const statuses = ['Active', 'Maintenance', 'Retired'];
 
 async function seedDatabase() {
-  const client = await pool.connect();
+  let client: PoolClient | undefined;
+  let transactionStarted = false;
+  let releaseError: Error | undefined;
 
   try {
+    client = await pool.connect();
     await client.query('BEGIN');
+    transactionStarted = true;
 
-    // Insert manufacturers without creating duplicates.
     for (const name of manufacturers) {
       await client.query(
         `INSERT INTO manufacturers (name)
@@ -38,7 +42,6 @@ async function seedDatabase() {
       );
     }
 
-    // Get manufacturer IDs.
     const manufacturerResult = await client.query('SELECT id, name FROM manufacturers');
 
     const manufacturerMap = new Map<string, number>(
@@ -48,7 +51,6 @@ async function seedDatabase() {
       ]),
     );
 
-    // Generate 50 equipment records.
     for (let i = 0; i < 50; i++) {
       const type = i % 2 === 0 ? 'Server' : 'Switch';
       const manufacturerName = manufacturers[i % manufacturers.length];
@@ -88,17 +90,34 @@ async function seedDatabase() {
     }
 
     await client.query('COMMIT');
+    transactionStarted = false;
 
     console.log('Database seeding completed successfully!');
     console.log('Manufacturers:', manufacturers.length);
     console.log('Equipment records processed: 50');
   } catch (error) {
-    await client.query('ROLLBACK');
+    if (client && transactionStarted) {
+      try {
+        await client.query('ROLLBACK');
+      } catch (rollbackError) {
+        releaseError =
+          rollbackError instanceof Error
+            ? rollbackError
+            : new Error('Database transaction rollback failed.');
+        console.error('Database rollback failed:', rollbackError);
+      }
+    }
+
     console.error('Database seeding failed:', error);
     process.exitCode = 1;
   } finally {
-    client.release();
-    await pool.end();
+    client?.release(releaseError);
+    try {
+      await pool.end();
+    } catch (error) {
+      console.error('Database connection pool shutdown failed:', error);
+      process.exitCode = 1;
+    }
   }
 }
 
