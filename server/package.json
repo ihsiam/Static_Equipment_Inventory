@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "schema": "tsx src/scripts/schema.ts",
     "seed": "tsx src/scripts/seed.ts",
     "export": "tsx src/scripts/export.ts",
     "typecheck": "tsc --noEmit"
