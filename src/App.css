@@ -52,6 +52,10 @@
   line-height: 1.2;
 }
 
+.filter-control--tag {
+  width: 260px;
+}
+
 .filter-control--type {
   width: 180px;
 }
@@ -60,6 +64,7 @@
   width: 200px;
 }
 
+.filter-control input,
 .filter-control select {
   box-sizing: border-box;
   width: 100%;
@@ -71,6 +76,11 @@
   color: var(--color-secondary);
   font: inherit;
   font-size: 13px;
+}
+
+.filter-control input::placeholder {
+  color: #858d99;
+  opacity: 1;
 }
 
 .result-count {
@@ -274,6 +284,7 @@
     padding: 20px 16px 24px;
   }
 
+  .filter-control--tag,
   .filter-control--type,
   .filter-control--manufacturer {
     width: 100%;
