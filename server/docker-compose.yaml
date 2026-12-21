@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-equipment_inventory}
+      POSTGRES_USER: ${DB_USER:-inventory_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in server/.env}
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    volumes:
+      - equipment-postgres-data:/var/lib/postgresql/data
+      - ./src/scripts/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  equipment-postgres-data:
