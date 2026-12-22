@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: ${DB_USER:-inventory_user}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in server/.env}
     ports:
-      - '${DB_PORT:-5432}:5432'
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
     volumes:
       - equipment-postgres-data:/var/lib/postgresql/data
       - ./src/scripts/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
