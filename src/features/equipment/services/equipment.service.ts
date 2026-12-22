@@ -1,59 +1,26 @@
-import type {
-  Equipment,
-  EquipmentPayload,
-  EquipmentStatus,
-  EquipmentType,
-} from '../types/equipment.types';
+import type { Equipment } from '../types/equipment.types';
+import { getEquipmentValidationErrors, isEquipment } from '../types/equipment.types';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isEquipmentType(value: unknown): value is EquipmentType {
-  return value === 'Server' || value === 'Switch';
-}
-
-function isEquipmentStatus(value: unknown): value is EquipmentStatus {
-  return value === 'Active' || value === 'Maintenance' || value === 'Retired';
-}
-
-function isEquipment(value: unknown): value is Equipment {
-  if (!isRecord(value)) {
-    return false;
-  }
-
-  return (
-    typeof value['id'] === 'number' &&
-    Number.isFinite(value['id']) &&
-    typeof value['name'] === 'string' &&
-    isEquipmentType(value['type']) &&
-    typeof value['manufacturer'] === 'string' &&
-    typeof value['model'] === 'string' &&
-    typeof value['tag'] === 'string' &&
-    typeof value['serial_number'] === 'string' &&
-    typeof value['location'] === 'string' &&
-    isEquipmentStatus(value['status']) &&
-    typeof value['created_at'] === 'string'
-  );
-}
-
-function isEquipmentPayload(value: unknown): value is EquipmentPayload {
-  return (
-    isRecord(value) && Array.isArray(value['equipment']) && value['equipment'].every(isEquipment)
-  );
+function hasEquipmentArray(value: unknown): value is { equipment: unknown[] } {
+  return isRecord(value) && Array.isArray(value['equipment']);
 }
 
 export async function fetchEquipment(): Promise<Equipment[]> {
   let response: Response;
 
   try {
-    response = await fetch('/equipment.json');
+    response = await fetch(`${import.meta.env.BASE_URL}equipment.json`);
   } catch (error) {
     throw new Error('Could not connect to load equipment data.', { cause: error });
   }
 
   if (!response.ok) {
-    throw new Error(`Could not load equipment data (HTTP ${response.status}).`);
+    const statusText = response.statusText ? ` ${response.statusText}` : '';
+    throw new Error(`Could not load equipment data (HTTP ${response.status}${statusText}).`);
   }
 
   let payload: unknown;
@@ -64,9 +31,27 @@ export async function fetchEquipment(): Promise<Equipment[]> {
     throw new Error('The equipment data response is not valid JSON.', { cause: error });
   }
 
-  if (!isEquipmentPayload(payload)) {
+  if (!hasEquipmentArray(payload)) {
     throw new Error('The equipment data response has an unexpected format.');
   }
 
-  return payload.equipment;
+  const validEquipment: Equipment[] = [];
+  const invalidRecords: Array<{ row: number; errors: string[] }> = [];
+
+  payload.equipment.forEach((record, index) => {
+    if (isEquipment(record)) {
+      validEquipment.push(record);
+    } else {
+      invalidRecords.push({
+        row: index + 1,
+        errors: getEquipmentValidationErrors(record),
+      });
+    }
+  });
+
+  if (invalidRecords.length > 0) {
+    console.warn(`Skipped ${invalidRecords.length} invalid equipment record(s):`, invalidRecords);
+  }
+
+  return validEquipment;
 }
