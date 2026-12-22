@@ -15,16 +15,16 @@ async function exportEquipment() {
         e.id,
         e.name,
         e.type,
-        m.name AS manufacturer,
-        e.model,
+        manufacturers.name AS manufacturer,
+        models.name AS model,
         e.tag,
         e.serial_number,
         e.location,
         e.status,
         e.created_at
       FROM equipment e
-      INNER JOIN manufacturers m
-        ON e.manufacturer_id = m.id
+      INNER JOIN models ON e.model_id = models.id
+      INNER JOIN manufacturers ON models.manufacturer_id = manufacturers.id
       ORDER BY e.id ASC
     `);
 

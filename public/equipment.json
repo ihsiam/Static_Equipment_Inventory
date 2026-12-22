@@ -10,115 +10,115 @@
       "serial_number": "SN-000001",
       "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 2,
-      "name": "HPE Switch 2",
+      "name": "Cisco Switch 2",
       "type": "Switch",
-      "manufacturer": "HPE",
+      "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0002",
       "serial_number": "SN-000002",
       "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 3,
-      "name": "Cisco Server 3",
+      "name": "Dell Server 3",
       "type": "Server",
-      "manufacturer": "Cisco",
-      "model": "ThinkSystem SR650",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
       "tag": "TAG-0003",
       "serial_number": "SN-000003",
       "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 4,
-      "name": "Lenovo Switch 4",
+      "name": "Cisco Switch 4",
       "type": "Switch",
-      "manufacturer": "Lenovo",
-      "model": "EX4300",
+      "manufacturer": "Cisco",
+      "model": "Catalyst 9300",
       "tag": "TAG-0004",
       "serial_number": "SN-000004",
       "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 5,
-      "name": "Juniper Server 5",
+      "name": "HPE Server 5",
       "type": "Server",
-      "manufacturer": "Juniper",
-      "model": "ProLiant DL360",
+      "manufacturer": "HPE",
+      "model": "ProLiant DL380",
       "tag": "TAG-0005",
       "serial_number": "SN-000005",
       "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 6,
-      "name": "Dell Switch 6",
+      "name": "Juniper Switch 6",
       "type": "Switch",
-      "manufacturer": "Dell",
-      "model": "Catalyst 9300",
+      "manufacturer": "Juniper",
+      "model": "EX Series",
       "tag": "TAG-0006",
       "serial_number": "SN-000006",
       "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 7,
       "name": "HPE Server 7",
       "type": "Server",
       "manufacturer": "HPE",
-      "model": "ProLiant DL380",
+      "model": "ProLiant DL360",
       "tag": "TAG-0007",
       "serial_number": "SN-000007",
       "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 8,
-      "name": "Cisco Switch 8",
+      "name": "Juniper Switch 8",
       "type": "Switch",
-      "manufacturer": "Cisco",
-      "model": "Aruba 2930F",
+      "manufacturer": "Juniper",
+      "model": "QFX Series",
       "tag": "TAG-0008",
       "serial_number": "SN-000008",
       "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 9,
       "name": "Lenovo Server 9",
       "type": "Server",
       "manufacturer": "Lenovo",
-      "model": "PowerEdge R650",
+      "model": "ThinkSystem SR650",
       "tag": "TAG-0009",
       "serial_number": "SN-000009",
       "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 10,
-      "name": "Juniper Switch 10",
+      "name": "Cisco Switch 10",
       "type": "Switch",
-      "manufacturer": "Juniper",
-      "model": "Catalyst 9200",
+      "manufacturer": "Cisco",
+      "model": "Nexus 9000",
       "tag": "TAG-0010",
       "serial_number": "SN-000010",
       "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 11,
@@ -130,115 +130,115 @@
       "serial_number": "SN-000011",
       "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 12,
-      "name": "HPE Switch 12",
+      "name": "Cisco Switch 12",
       "type": "Switch",
-      "manufacturer": "HPE",
-      "model": "Nexus 9000",
+      "manufacturer": "Cisco",
+      "model": "Catalyst 9300",
       "tag": "TAG-0012",
       "serial_number": "SN-000012",
       "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 13,
-      "name": "Cisco Server 13",
+      "name": "Dell Server 13",
       "type": "Server",
-      "manufacturer": "Cisco",
-      "model": "ThinkSystem SR650",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
       "tag": "TAG-0013",
       "serial_number": "SN-000013",
       "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 14,
-      "name": "Lenovo Switch 14",
+      "name": "Juniper Switch 14",
       "type": "Switch",
-      "manufacturer": "Lenovo",
-      "model": "EX4300",
+      "manufacturer": "Juniper",
+      "model": "EX Series",
       "tag": "TAG-0014",
       "serial_number": "SN-000014",
       "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 15,
-      "name": "Juniper Server 15",
+      "name": "HPE Server 15",
       "type": "Server",
-      "manufacturer": "Juniper",
-      "model": "ProLiant DL360",
+      "manufacturer": "HPE",
+      "model": "ProLiant DL380",
       "tag": "TAG-0015",
       "serial_number": "SN-000015",
       "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 16,
-      "name": "Dell Switch 16",
+      "name": "Juniper Switch 16",
       "type": "Switch",
-      "manufacturer": "Dell",
-      "model": "Catalyst 9300",
+      "manufacturer": "Juniper",
+      "model": "QFX Series",
       "tag": "TAG-0016",
       "serial_number": "SN-000016",
       "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 17,
       "name": "HPE Server 17",
       "type": "Server",
       "manufacturer": "HPE",
-      "model": "ProLiant DL380",
+      "model": "ProLiant DL360",
       "tag": "TAG-0017",
       "serial_number": "SN-000017",
       "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 18,
       "name": "Cisco Switch 18",
       "type": "Switch",
       "manufacturer": "Cisco",
-      "model": "Aruba 2930F",
+      "model": "Nexus 9000",
       "tag": "TAG-0018",
       "serial_number": "SN-000018",
       "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 19,
       "name": "Lenovo Server 19",
       "type": "Server",
       "manufacturer": "Lenovo",
-      "model": "PowerEdge R650",
+      "model": "ThinkSystem SR650",
       "tag": "TAG-0019",
       "serial_number": "SN-000019",
       "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 20,
-      "name": "Juniper Switch 20",
+      "name": "Cisco Switch 20",
       "type": "Switch",
-      "manufacturer": "Juniper",
-      "model": "Catalyst 9200",
+      "manufacturer": "Cisco",
+      "model": "Catalyst 9300",
       "tag": "TAG-0020",
       "serial_number": "SN-000020",
       "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 21,
@@ -250,115 +250,115 @@
       "serial_number": "SN-000021",
       "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 22,
-      "name": "HPE Switch 22",
+      "name": "Juniper Switch 22",
       "type": "Switch",
-      "manufacturer": "HPE",
-      "model": "Nexus 9000",
+      "manufacturer": "Juniper",
+      "model": "EX Series",
       "tag": "TAG-0022",
       "serial_number": "SN-000022",
       "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 23,
-      "name": "Cisco Server 23",
+      "name": "Dell Server 23",
       "type": "Server",
-      "manufacturer": "Cisco",
-      "model": "ThinkSystem SR650",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
       "tag": "TAG-0023",
       "serial_number": "SN-000023",
       "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 24,
-      "name": "Lenovo Switch 24",
+      "name": "Juniper Switch 24",
       "type": "Switch",
-      "manufacturer": "Lenovo",
-      "model": "EX4300",
+      "manufacturer": "Juniper",
+      "model": "QFX Series",
       "tag": "TAG-0024",
       "serial_number": "SN-000024",
       "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 25,
-      "name": "Juniper Server 25",
+      "name": "HPE Server 25",
       "type": "Server",
-      "manufacturer": "Juniper",
-      "model": "ProLiant DL360",
+      "manufacturer": "HPE",
+      "model": "ProLiant DL380",
       "tag": "TAG-0025",
       "serial_number": "SN-000025",
       "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 26,
-      "name": "Dell Switch 26",
+      "name": "Cisco Switch 26",
       "type": "Switch",
-      "manufacturer": "Dell",
-      "model": "Catalyst 9300",
+      "manufacturer": "Cisco",
+      "model": "Nexus 9000",
       "tag": "TAG-0026",
       "serial_number": "SN-000026",
       "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 27,
       "name": "HPE Server 27",
       "type": "Server",
       "manufacturer": "HPE",
-      "model": "ProLiant DL380",
+      "model": "ProLiant DL360",
       "tag": "TAG-0027",
       "serial_number": "SN-000027",
       "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 28,
       "name": "Cisco Switch 28",
       "type": "Switch",
       "manufacturer": "Cisco",
-      "model": "Aruba 2930F",
+      "model": "Catalyst 9300",
       "tag": "TAG-0028",
       "serial_number": "SN-000028",
       "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 29,
       "name": "Lenovo Server 29",
       "type": "Server",
       "manufacturer": "Lenovo",
-      "model": "PowerEdge R650",
+      "model": "ThinkSystem SR650",
       "tag": "TAG-0029",
       "serial_number": "SN-000029",
       "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 30,
       "name": "Juniper Switch 30",
       "type": "Switch",
       "manufacturer": "Juniper",
-      "model": "Catalyst 9200",
+      "model": "EX Series",
       "tag": "TAG-0030",
       "serial_number": "SN-000030",
       "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 31,
@@ -370,115 +370,115 @@
       "serial_number": "SN-000031",
       "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 32,
-      "name": "HPE Switch 32",
+      "name": "Juniper Switch 32",
       "type": "Switch",
-      "manufacturer": "HPE",
-      "model": "Nexus 9000",
+      "manufacturer": "Juniper",
+      "model": "QFX Series",
       "tag": "TAG-0032",
       "serial_number": "SN-000032",
       "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 33,
-      "name": "Cisco Server 33",
+      "name": "Dell Server 33",
       "type": "Server",
-      "manufacturer": "Cisco",
-      "model": "ThinkSystem SR650",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
       "tag": "TAG-0033",
       "serial_number": "SN-000033",
       "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 34,
-      "name": "Lenovo Switch 34",
+      "name": "Cisco Switch 34",
       "type": "Switch",
-      "manufacturer": "Lenovo",
-      "model": "EX4300",
+      "manufacturer": "Cisco",
+      "model": "Nexus 9000",
       "tag": "TAG-0034",
       "serial_number": "SN-000034",
       "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 35,
-      "name": "Juniper Server 35",
+      "name": "HPE Server 35",
       "type": "Server",
-      "manufacturer": "Juniper",
-      "model": "ProLiant DL360",
+      "manufacturer": "HPE",
+      "model": "ProLiant DL380",
       "tag": "TAG-0035",
       "serial_number": "SN-000035",
       "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 36,
-      "name": "Dell Switch 36",
+      "name": "Cisco Switch 36",
       "type": "Switch",
-      "manufacturer": "Dell",
+      "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0036",
       "serial_number": "SN-000036",
       "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 37,
       "name": "HPE Server 37",
       "type": "Server",
       "manufacturer": "HPE",
-      "model": "ProLiant DL380",
+      "model": "ProLiant DL360",
       "tag": "TAG-0037",
       "serial_number": "SN-000037",
       "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 38,
-      "name": "Cisco Switch 38",
+      "name": "Juniper Switch 38",
       "type": "Switch",
-      "manufacturer": "Cisco",
-      "model": "Aruba 2930F",
+      "manufacturer": "Juniper",
+      "model": "EX Series",
       "tag": "TAG-0038",
       "serial_number": "SN-000038",
       "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 39,
       "name": "Lenovo Server 39",
       "type": "Server",
       "manufacturer": "Lenovo",
-      "model": "PowerEdge R650",
+      "model": "ThinkSystem SR650",
       "tag": "TAG-0039",
       "serial_number": "SN-000039",
       "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 40,
       "name": "Juniper Switch 40",
       "type": "Switch",
       "manufacturer": "Juniper",
-      "model": "Catalyst 9200",
+      "model": "QFX Series",
       "tag": "TAG-0040",
       "serial_number": "SN-000040",
       "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 41,
@@ -490,115 +490,115 @@
       "serial_number": "SN-000041",
       "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 42,
-      "name": "HPE Switch 42",
+      "name": "Cisco Switch 42",
       "type": "Switch",
-      "manufacturer": "HPE",
+      "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0042",
       "serial_number": "SN-000042",
       "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 43,
-      "name": "Cisco Server 43",
+      "name": "Dell Server 43",
       "type": "Server",
-      "manufacturer": "Cisco",
-      "model": "ThinkSystem SR650",
+      "manufacturer": "Dell",
+      "model": "PowerEdge R650",
       "tag": "TAG-0043",
       "serial_number": "SN-000043",
       "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 44,
-      "name": "Lenovo Switch 44",
+      "name": "Cisco Switch 44",
       "type": "Switch",
-      "manufacturer": "Lenovo",
-      "model": "EX4300",
+      "manufacturer": "Cisco",
+      "model": "Catalyst 9300",
       "tag": "TAG-0044",
       "serial_number": "SN-000044",
       "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 45,
-      "name": "Juniper Server 45",
+      "name": "HPE Server 45",
       "type": "Server",
-      "manufacturer": "Juniper",
-      "model": "ProLiant DL360",
+      "manufacturer": "HPE",
+      "model": "ProLiant DL380",
       "tag": "TAG-0045",
       "serial_number": "SN-000045",
       "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 46,
-      "name": "Dell Switch 46",
+      "name": "Juniper Switch 46",
       "type": "Switch",
-      "manufacturer": "Dell",
-      "model": "Catalyst 9300",
+      "manufacturer": "Juniper",
+      "model": "EX Series",
       "tag": "TAG-0046",
       "serial_number": "SN-000046",
       "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 47,
       "name": "HPE Server 47",
       "type": "Server",
       "manufacturer": "HPE",
-      "model": "ProLiant DL380",
+      "model": "ProLiant DL360",
       "tag": "TAG-0047",
       "serial_number": "SN-000047",
       "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 48,
-      "name": "Cisco Switch 48",
+      "name": "Juniper Switch 48",
       "type": "Switch",
-      "manufacturer": "Cisco",
-      "model": "Aruba 2930F",
+      "manufacturer": "Juniper",
+      "model": "QFX Series",
       "tag": "TAG-0048",
       "serial_number": "SN-000048",
       "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 49,
       "name": "Lenovo Server 49",
       "type": "Server",
       "manufacturer": "Lenovo",
-      "model": "PowerEdge R650",
+      "model": "ThinkSystem SR650",
       "tag": "TAG-0049",
       "serial_number": "SN-000049",
       "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     },
     {
       "id": 50,
-      "name": "Juniper Switch 50",
+      "name": "Cisco Switch 50",
       "type": "Switch",
-      "manufacturer": "Juniper",
-      "model": "Catalyst 9200",
+      "manufacturer": "Cisco",
+      "model": "Nexus 9000",
       "tag": "TAG-0050",
       "serial_number": "SN-000050",
       "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-15T07:40:06.990Z"
+      "created_at": "2026-12-21T11:14:59.652Z"
     }
   ]
 }

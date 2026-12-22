@@ -11,15 +11,24 @@ const locations = [
   'Network Room',
 ];
 
-const serverModels = [
-  'PowerEdge R750',
-  'ProLiant DL380',
-  'ThinkSystem SR650',
-  'PowerEdge R650',
-  'ProLiant DL360',
+type EquipmentType = 'Server' | 'Switch';
+
+const models: Array<{ manufacturer: string; name: string; type: EquipmentType }> = [
+  { manufacturer: 'Dell', name: 'PowerEdge R750', type: 'Server' },
+  { manufacturer: 'Dell', name: 'PowerEdge R650', type: 'Server' },
+  { manufacturer: 'HPE', name: 'ProLiant DL380', type: 'Server' },
+  { manufacturer: 'HPE', name: 'ProLiant DL360', type: 'Server' },
+  { manufacturer: 'Lenovo', name: 'ThinkSystem SR650', type: 'Server' },
+  { manufacturer: 'Cisco', name: 'Nexus 9000', type: 'Switch' },
+  { manufacturer: 'Cisco', name: 'Catalyst 9300', type: 'Switch' },
+  { manufacturer: 'Juniper', name: 'EX Series', type: 'Switch' },
+  { manufacturer: 'Juniper', name: 'QFX Series', type: 'Switch' },
 ];
 
-const switchModels = ['Catalyst 9300', 'Nexus 9000', 'Aruba 2930F', 'EX4300', 'Catalyst 9200'];
+const modelsByType = {
+  Server: models.filter(({ type }) => type === 'Server'),
+  Switch: models.filter(({ type }) => type === 'Switch'),
+};
 
 const statuses = ['Active', 'Maintenance', 'Retired'];
 
@@ -42,45 +51,64 @@ async function seedDatabase() {
       );
     }
 
-    const manufacturerResult = await client.query('SELECT id, name FROM manufacturers');
+    for (const model of models) {
+      const manufacturerResult = await client.query<{ id: number }>(
+        'SELECT id FROM manufacturers WHERE name = $1',
+        [model.manufacturer],
+      );
+      const manufacturer = manufacturerResult.rows[0];
 
-    const manufacturerMap = new Map<string, number>(
-      manufacturerResult.rows.map((manufacturer: { id: number; name: string }) => [
-        manufacturer.name,
-        manufacturer.id,
-      ]),
+      if (manufacturer === undefined) {
+        throw new Error(`Manufacturer not found: ${model.manufacturer}`);
+      }
+
+      await client.query(
+        `INSERT INTO models (manufacturer_id, name)
+         VALUES ($1, $2)
+         ON CONFLICT (manufacturer_id, name) DO NOTHING`,
+        [manufacturer.id, model.name],
+      );
+    }
+
+    const modelResult = await client.query<{ id: number; manufacturer: string; model: string }>(`
+      SELECT models.id, manufacturers.name AS manufacturer, models.name AS model
+      FROM models
+      INNER JOIN manufacturers ON manufacturers.id = models.manufacturer_id
+    `);
+    const modelMap = new Map<string, number>(
+      modelResult.rows.map((row) => [`${row.manufacturer}:${row.model}`, row.id]),
     );
 
     for (let i = 0; i < 50; i++) {
       const type = i % 2 === 0 ? 'Server' : 'Switch';
-      const manufacturerName = manufacturers[i % manufacturers.length];
+      const model = modelsByType[type][Math.floor(i / 2) % modelsByType[type].length];
 
-      const models = type === 'Server' ? serverModels : switchModels;
+      if (model === undefined) {
+        throw new Error(`No models configured for equipment type: ${type}`);
+      }
 
-      const manufacturerId = manufacturerMap.get(manufacturerName);
+      const modelId = modelMap.get(`${model.manufacturer}:${model.name}`);
 
-      if (manufacturerId === undefined) {
-        throw new Error(`Manufacturer not found: ${manufacturerName}`);
+      if (modelId === undefined) {
+        throw new Error(`Model not found: ${model.manufacturer} ${model.name}`);
       }
 
       await client.query(
         `INSERT INTO equipment (
           name,
           type,
-          manufacturer_id,
-          model,
+          model_id,
           tag,
           serial_number,
           location,
           status
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
         ON CONFLICT (tag) DO NOTHING`,
         [
-          `${manufacturerName} ${type} ${i + 1}`,
+          `${model.manufacturer} ${type} ${i + 1}`,
           type,
-          manufacturerId,
-          models[i % models.length],
+          modelId,
           `TAG-${String(i + 1).padStart(4, '0')}`,
           `SN-${String(i + 1).padStart(6, '0')}`,
           locations[i % locations.length],
@@ -94,6 +122,7 @@ async function seedDatabase() {
 
     console.log('Database seeding completed successfully!');
     console.log('Manufacturers:', manufacturers.length);
+    console.log('Models:', models.length);
     console.log('Equipment records processed: 50');
   } catch (error) {
     if (client && transactionStarted) {
