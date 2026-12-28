@@ -1,5 +1,6 @@
 import type { PoolClient } from 'pg';
 import pool from '../config/database.js';
+import { getErrorMessage } from '../utils/error-message.js';
 
 const manufacturers = ['Dell', 'HPE', 'Cisco', 'Lenovo', 'Juniper'];
 
@@ -133,18 +134,18 @@ async function seedDatabase() {
           rollbackError instanceof Error
             ? rollbackError
             : new Error('Database transaction rollback failed.');
-        console.error('Database rollback failed:', rollbackError);
+        console.error('Database rollback failed:', getErrorMessage(rollbackError));
       }
     }
 
-    console.error('Database seeding failed:', error);
+    console.error('Database seeding failed:', getErrorMessage(error));
     process.exitCode = 1;
   } finally {
     client?.release(releaseError);
     try {
       await pool.end();
     } catch (error) {
-      console.error('Database connection pool shutdown failed:', error);
+      console.error('Database connection pool shutdown failed:', getErrorMessage(error));
       process.exitCode = 1;
     }
   }

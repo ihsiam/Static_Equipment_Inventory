@@ -264,6 +264,12 @@
   color: #8a3434;
 }
 
+.validation-message {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 13px;
+}
+
 .state-message h2 {
   margin: 0 0 6px;
   color: inherit;

@@ -1,19 +1,22 @@
-import type { Equipment } from '../types/equipment.types';
-import { getEquipmentValidationErrors, isEquipment } from '../types/equipment.types';
+import type { EquipmentLoadResult } from '../types/equipment.types';
+import { frontendEnvironmentSchema } from '../../../config/environment.validation';
+import { parseEquipmentData } from '../validation/equipment.parser';
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
+export async function fetchEquipment(): Promise<EquipmentLoadResult> {
+  const environmentResult = frontendEnvironmentSchema.safeParse(import.meta.env);
+  if (!environmentResult.success) {
+    const validationMessages = environmentResult.error.issues
+      .map((issue) => `${issue.path.join('.')}: ${issue.message}`)
+      .join('\n');
+    throw new Error(`Invalid frontend configuration:\n${validationMessages}`);
+  }
 
-function hasEquipmentArray(value: unknown): value is { equipment: unknown[] } {
-  return isRecord(value) && Array.isArray(value['equipment']);
-}
-
-export async function fetchEquipment(): Promise<Equipment[]> {
+  const { VITE_EQUIPMENT_JSON_PATH } = environmentResult.data;
+  const equipmentPath = `${environmentResult.data.BASE_URL}${VITE_EQUIPMENT_JSON_PATH}`;
   let response: Response;
 
   try {
-    response = await fetch(`${import.meta.env.BASE_URL}equipment.json`);
+    response = await fetch(equipmentPath);
   } catch (error) {
     throw new Error('Could not connect to load equipment data.', { cause: error });
   }
@@ -31,27 +34,5 @@ export async function fetchEquipment(): Promise<Equipment[]> {
     throw new Error('The equipment data response is not valid JSON.', { cause: error });
   }
 
-  if (!hasEquipmentArray(payload)) {
-    throw new Error('The equipment data response has an unexpected format.');
-  }
-
-  const validEquipment: Equipment[] = [];
-  const invalidRecords: Array<{ row: number; errors: string[] }> = [];
-
-  payload.equipment.forEach((record, index) => {
-    if (isEquipment(record)) {
-      validEquipment.push(record);
-    } else {
-      invalidRecords.push({
-        row: index + 1,
-        errors: getEquipmentValidationErrors(record),
-      });
-    }
-  });
-
-  if (invalidRecords.length > 0) {
-    console.warn(`Skipped ${invalidRecords.length} invalid equipment record(s):`, invalidRecords);
-  }
-
-  return validEquipment;
+  return parseEquipmentData(payload);
 }
