@@ -32,7 +32,7 @@ The equipment table also enforces:
 - `status` is `Active`, `Maintenance`, or `Retired`.
 - `serial_number` is unique. The existing unique `tag` constraint remains.
 
-The JSON export joins all three tables and keeps the existing frontend contract: each equipment object still has `manufacturer` and `model` string properties. The frontend continues to read `public/equipment.json`; it does not connect directly to PostgreSQL.
+The JSON export joins all three tables and keeps the existing frontend contract: each equipment object still has `manufacturer` and `model` string properties. The frontend reads the JSON path configured by `VITE_EQUIPMENT_JSON_PATH`, relative to Vite's base URL; by default this is `public/equipment.json`. It does not connect directly to PostgreSQL.
 
 `server/src/scripts/schema.sql` initializes the normalized schema for a new, empty database. It does not migrate the previous schema or alter existing tables. To replace the old design, first preserve any data you need, then create a fresh database (or remove the old Docker volume) and initialize it with this schema.
 
@@ -50,6 +50,10 @@ cp .env.example .env
 ```
 
 Edit `server/.env`. Set a private `DB_PASSWORD` and configure `DB_NAME`, `DB_USER`, and `DB_PORT` as needed. `DB_HOST=localhost` is for the scripts running on your host; Compose publishes the database on that port. Do not commit `.env`.
+
+`EQUIPMENT_OUTPUT_DIRECTORY` and `EQUIPMENT_OUTPUT_FILE` configure the JSON export destination. Relative directories are resolved from `server/`; the example writes to `../public/equipment.json`, which is the file loaded by the frontend.
+
+Set `VITE_EQUIPMENT_JSON_PATH` in the repository-root `.env` to the matching relative path (for example, `equipment.json`). The path and Vite-provided `BASE_URL` are validated when the frontend loads equipment. The data path must stay within the public directory and end in `.json`; `BASE_URL` must be a supported Vite base value such as `/`, `./`, `/inventory/`, or an absolute HTTP(S) URL ending in `/`.
 
 ### Start PostgreSQL with Docker Compose
 
@@ -99,7 +103,7 @@ npm run seed
 npm run export
 ```
 
-The seeder inserts manufacturers first, then manufacturer-specific models, then 50 deterministic equipment records referencing those models. It is safe to rerun: manufacturer/model conflicts and existing tags are skipped. The export writes `public/equipment.json` at the repository root.
+The seeder inserts manufacturers first, then manufacturer-specific models, then 50 deterministic equipment records referencing those models. It is safe to rerun: manufacturer/model conflicts and existing tags are skipped. The export destination is configured by `EQUIPMENT_OUTPUT_DIRECTORY` and `EQUIPMENT_OUTPUT_FILE`.
 
 Start the frontend from the repository root:
 

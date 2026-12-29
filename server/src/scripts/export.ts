@@ -2,11 +2,20 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pool from '../config/database.js';
+import {
+  equipmentExportEnvironmentSchema,
+  loadEnvironment,
+} from '../config/environment.validation.js';
+import { getErrorMessage } from '../utils/error-message.js';
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
-
-const outputDirectory = path.resolve(currentDirectory, '../../../public');
-const outputFile = path.join(outputDirectory, 'equipment.json');
+const serverDirectory = path.resolve(currentDirectory, '../..');
+const exportEnvironment = loadEnvironment(
+  equipmentExportEnvironmentSchema,
+  'equipment export configuration',
+);
+const outputDirectory = path.resolve(serverDirectory, exportEnvironment.EQUIPMENT_OUTPUT_DIRECTORY);
+const outputFile = path.join(outputDirectory, exportEnvironment.EQUIPMENT_OUTPUT_FILE);
 
 async function exportEquipment() {
   try {
@@ -40,13 +49,13 @@ async function exportEquipment() {
     console.log(`Total equipment exported: ${result.rowCount}`);
     console.log(`Output file: ${outputFile}`);
   } catch (error) {
-    console.error('Equipment export failed:', error);
+    console.error('Equipment export failed:', getErrorMessage(error));
     process.exitCode = 1;
   } finally {
     try {
       await pool.end();
     } catch (error) {
-      console.error('Database connection pool shutdown failed:', error);
+      console.error('Database connection pool shutdown failed:', getErrorMessage(error));
       process.exitCode = 1;
     }
   }

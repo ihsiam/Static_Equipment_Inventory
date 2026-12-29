@@ -1,20 +1,17 @@
-export type EquipmentType = 'Server' | 'Switch';
+import type { z } from 'zod';
+import type {
+  equipmentSchema,
+  equipmentStatusSchema,
+  equipmentTypeSchema,
+} from '../validation/equipment.validation';
 
-export type EquipmentStatus = 'Active' | 'Maintenance' | 'Retired';
+export type Equipment = z.infer<typeof equipmentSchema>;
 
-export interface Equipment {
-  id: number;
-  name: string;
-  type: EquipmentType;
-  manufacturer: string;
-  model: string;
-  tag: string;
-  serial_number: string;
-  location: string;
-  status: EquipmentStatus;
-  created_at: string;
-}
+export type EquipmentType = z.infer<typeof equipmentTypeSchema>;
 
-export interface EquipmentPayload {
+export type EquipmentStatus = z.infer<typeof equipmentStatusSchema>;
+
+export interface EquipmentLoadResult {
   equipment: Equipment[];
+  skippedCount: number;
 }
