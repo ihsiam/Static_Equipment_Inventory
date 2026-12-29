@@ -8,17 +8,17 @@ export const equipmentTypeSchema = z.enum(equipmentTypes);
 
 export const equipmentStatusSchema = z.enum(equipmentStatuses);
 
-export const equipmentSchema = z
-  .object({
-    id: z.number().int().positive(),
-    name: z.string().min(1),
-    type: equipmentTypeSchema,
-    manufacturer: z.string(),
-    model: z.string(),
-    tag: z.string().refine((tag) => tag.trim().length > 0),
-    serial_number: z.string(),
-    location: z.string(),
-    status: equipmentStatusSchema,
-    created_at: z.iso.datetime(),
-  })
-  .passthrough();
+const requiredTextSchema = z.string().refine((value) => value.trim().length > 0);
+
+export const equipmentSchema = z.object({
+  id: z.number().int().positive(),
+  name: requiredTextSchema,
+  type: equipmentTypeSchema,
+  manufacturer: requiredTextSchema,
+  model: requiredTextSchema,
+  tag: requiredTextSchema,
+  serial_number: requiredTextSchema,
+  location: requiredTextSchema,
+  status: equipmentStatusSchema,
+  created_at: z.iso.datetime(),
+});

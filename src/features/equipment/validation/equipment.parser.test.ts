@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseEquipmentData } from './equipment.parser';
+import { equipmentSchema } from './equipment.validation';
 
 const validEquipment = {
   id: 1,
@@ -39,5 +40,31 @@ describe('parseEquipmentData', () => {
       equipment: [validEquipment, secondValidEquipment],
       skippedCount: 2,
     });
+  });
+
+  it('rejects required text fields that are empty or whitespace-only', () => {
+    const requiredTextFields = [
+      'name',
+      'manufacturer',
+      'model',
+      'tag',
+      'serial_number',
+      'location',
+    ] as const;
+
+    for (const field of requiredTextFields) {
+      for (const value of ['', '   ']) {
+        const result = equipmentSchema.safeParse({ ...validEquipment, [field]: value });
+        expect(result.success).toBe(false);
+      }
+    }
+  });
+
+  it('strips unknown properties from valid equipment records', () => {
+    const result = parseEquipmentData({
+      equipment: [{ ...validEquipment, unexpected: 'value' }],
+    });
+
+    expect(result).toEqual({ equipment: [validEquipment], skippedCount: 0 });
   });
 });

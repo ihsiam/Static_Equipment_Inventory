@@ -12,7 +12,7 @@ export async function fetchEquipment(): Promise<EquipmentLoadResult> {
   }
 
   const { VITE_EQUIPMENT_JSON_PATH } = environmentResult.data;
-  const equipmentPath = `${environmentResult.data.BASE_URL}${VITE_EQUIPMENT_JSON_PATH}`;
+  const equipmentPath = `${import.meta.env.BASE_URL}${VITE_EQUIPMENT_JSON_PATH}`;
   let response: Response;
 
   try {
