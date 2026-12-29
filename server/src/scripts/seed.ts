@@ -14,6 +14,10 @@ const locations = [
 
 type EquipmentType = 'Server' | 'Switch';
 
+type ManufacturerRow = { id: number };
+
+type ModelRow = { id: number; manufacturer: string; model: string };
+
 const models: Array<{ manufacturer: string; name: string; type: EquipmentType }> = [
   { manufacturer: 'Dell', name: 'PowerEdge R750', type: 'Server' },
   { manufacturer: 'Dell', name: 'PowerEdge R650', type: 'Server' },
@@ -53,7 +57,7 @@ async function seedDatabase() {
     }
 
     for (const model of models) {
-      const manufacturerResult = await client.query<{ id: number }>(
+      const manufacturerResult = await client.query<ManufacturerRow>(
         'SELECT id FROM manufacturers WHERE name = $1',
         [model.manufacturer],
       );
@@ -71,7 +75,7 @@ async function seedDatabase() {
       );
     }
 
-    const modelResult = await client.query<{ id: number; manufacturer: string; model: string }>(`
+    const modelResult = await client.query<ModelRow>(`
       SELECT models.id, manufacturers.name AS manufacturer, models.name AS model
       FROM models
       INNER JOIN manufacturers ON manufacturers.id = models.manufacturer_id

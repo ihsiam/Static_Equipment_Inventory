@@ -8,6 +8,19 @@ import {
 } from '../config/environment.validation.js';
 import { getErrorMessage } from '../utils/error-message.js';
 
+type EquipmentExportRow = {
+  id: number;
+  name: string;
+  type: string;
+  manufacturer: string;
+  model: string;
+  tag: string;
+  serial_number: string;
+  location: string;
+  status: string;
+  created_at: Date;
+};
+
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const serverDirectory = path.resolve(currentDirectory, '../..');
 const exportEnvironment = loadEnvironment(
@@ -19,7 +32,7 @@ const outputFile = path.join(outputDirectory, exportEnvironment.EQUIPMENT_OUTPUT
 
 async function exportEquipment() {
   try {
-    const result = await pool.query(`
+    const result = await pool.query<EquipmentExportRow>(`
       SELECT
         e.id,
         e.name,
