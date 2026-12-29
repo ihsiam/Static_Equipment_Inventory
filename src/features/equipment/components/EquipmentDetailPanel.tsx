@@ -101,14 +101,6 @@ export function EquipmentDetailPanel({ equipment, onClose }: EquipmentDetailPane
               <dd>{equipment.tag}</dd>
             </div>
             <div className="detail-list__row">
-              <dt>Serial number</dt>
-              <dd>{equipment.serial_number}</dd>
-            </div>
-            <div className="detail-list__row">
-              <dt>Location</dt>
-              <dd>{equipment.location}</dd>
-            </div>
-            <div className="detail-list__row">
               <dt>Created at</dt>
               <dd>{formatCreatedAt(equipment.created_at)}</dd>
             </div>

@@ -7,10 +7,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R750",
       "tag": "TAG-0001",
-      "serial_number": "SN-000001",
-      "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 2,
@@ -19,10 +17,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0002",
-      "serial_number": "SN-000002",
-      "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 3,
@@ -31,10 +27,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R650",
       "tag": "TAG-0003",
-      "serial_number": "SN-000003",
-      "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 4,
@@ -43,10 +37,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0004",
-      "serial_number": "SN-000004",
-      "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 5,
@@ -55,10 +47,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL380",
       "tag": "TAG-0005",
-      "serial_number": "SN-000005",
-      "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 6,
@@ -67,10 +57,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0006",
-      "serial_number": "SN-000006",
-      "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 7,
@@ -79,10 +67,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL360",
       "tag": "TAG-0007",
-      "serial_number": "SN-000007",
-      "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 8,
@@ -91,10 +77,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0008",
-      "serial_number": "SN-000008",
-      "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 9,
@@ -103,10 +87,8 @@
       "manufacturer": "Lenovo",
       "model": "ThinkSystem SR650",
       "tag": "TAG-0009",
-      "serial_number": "SN-000009",
-      "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 10,
@@ -115,10 +97,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0010",
-      "serial_number": "SN-000010",
-      "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 11,
@@ -127,10 +107,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R750",
       "tag": "TAG-0011",
-      "serial_number": "SN-000011",
-      "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 12,
@@ -139,10 +117,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0012",
-      "serial_number": "SN-000012",
-      "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 13,
@@ -151,10 +127,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R650",
       "tag": "TAG-0013",
-      "serial_number": "SN-000013",
-      "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 14,
@@ -163,10 +137,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0014",
-      "serial_number": "SN-000014",
-      "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 15,
@@ -175,10 +147,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL380",
       "tag": "TAG-0015",
-      "serial_number": "SN-000015",
-      "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 16,
@@ -187,10 +157,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0016",
-      "serial_number": "SN-000016",
-      "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 17,
@@ -199,10 +167,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL360",
       "tag": "TAG-0017",
-      "serial_number": "SN-000017",
-      "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 18,
@@ -211,10 +177,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0018",
-      "serial_number": "SN-000018",
-      "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 19,
@@ -223,10 +187,8 @@
       "manufacturer": "Lenovo",
       "model": "ThinkSystem SR650",
       "tag": "TAG-0019",
-      "serial_number": "SN-000019",
-      "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 20,
@@ -235,10 +197,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0020",
-      "serial_number": "SN-000020",
-      "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 21,
@@ -247,10 +207,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R750",
       "tag": "TAG-0021",
-      "serial_number": "SN-000021",
-      "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 22,
@@ -259,10 +217,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0022",
-      "serial_number": "SN-000022",
-      "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 23,
@@ -271,10 +227,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R650",
       "tag": "TAG-0023",
-      "serial_number": "SN-000023",
-      "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 24,
@@ -283,10 +237,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0024",
-      "serial_number": "SN-000024",
-      "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 25,
@@ -295,10 +247,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL380",
       "tag": "TAG-0025",
-      "serial_number": "SN-000025",
-      "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 26,
@@ -307,10 +257,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0026",
-      "serial_number": "SN-000026",
-      "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 27,
@@ -319,10 +267,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL360",
       "tag": "TAG-0027",
-      "serial_number": "SN-000027",
-      "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 28,
@@ -331,10 +277,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0028",
-      "serial_number": "SN-000028",
-      "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 29,
@@ -343,10 +287,8 @@
       "manufacturer": "Lenovo",
       "model": "ThinkSystem SR650",
       "tag": "TAG-0029",
-      "serial_number": "SN-000029",
-      "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 30,
@@ -355,10 +297,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0030",
-      "serial_number": "SN-000030",
-      "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 31,
@@ -367,10 +307,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R750",
       "tag": "TAG-0031",
-      "serial_number": "SN-000031",
-      "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 32,
@@ -379,10 +317,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0032",
-      "serial_number": "SN-000032",
-      "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 33,
@@ -391,10 +327,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R650",
       "tag": "TAG-0033",
-      "serial_number": "SN-000033",
-      "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 34,
@@ -403,10 +337,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0034",
-      "serial_number": "SN-000034",
-      "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 35,
@@ -415,10 +347,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL380",
       "tag": "TAG-0035",
-      "serial_number": "SN-000035",
-      "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 36,
@@ -427,10 +357,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0036",
-      "serial_number": "SN-000036",
-      "location": "Data Center A",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 37,
@@ -439,10 +367,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL360",
       "tag": "TAG-0037",
-      "serial_number": "SN-000037",
-      "location": "Data Center B",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 38,
@@ -451,10 +377,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0038",
-      "serial_number": "SN-000038",
-      "location": "Server Room 1",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 39,
@@ -463,10 +387,8 @@
       "manufacturer": "Lenovo",
       "model": "ThinkSystem SR650",
       "tag": "TAG-0039",
-      "serial_number": "SN-000039",
-      "location": "Server Room 2",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 40,
@@ -475,10 +397,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0040",
-      "serial_number": "SN-000040",
-      "location": "Network Room",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 41,
@@ -487,10 +407,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R750",
       "tag": "TAG-0041",
-      "serial_number": "SN-000041",
-      "location": "Data Center A",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 42,
@@ -499,10 +417,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0042",
-      "serial_number": "SN-000042",
-      "location": "Data Center B",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 43,
@@ -511,10 +427,8 @@
       "manufacturer": "Dell",
       "model": "PowerEdge R650",
       "tag": "TAG-0043",
-      "serial_number": "SN-000043",
-      "location": "Server Room 1",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 44,
@@ -523,10 +437,8 @@
       "manufacturer": "Cisco",
       "model": "Catalyst 9300",
       "tag": "TAG-0044",
-      "serial_number": "SN-000044",
-      "location": "Server Room 2",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 45,
@@ -535,10 +447,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL380",
       "tag": "TAG-0045",
-      "serial_number": "SN-000045",
-      "location": "Network Room",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 46,
@@ -547,10 +457,8 @@
       "manufacturer": "Juniper",
       "model": "EX Series",
       "tag": "TAG-0046",
-      "serial_number": "SN-000046",
-      "location": "Data Center A",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 47,
@@ -559,10 +467,8 @@
       "manufacturer": "HPE",
       "model": "ProLiant DL360",
       "tag": "TAG-0047",
-      "serial_number": "SN-000047",
-      "location": "Data Center B",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 48,
@@ -571,10 +477,8 @@
       "manufacturer": "Juniper",
       "model": "QFX Series",
       "tag": "TAG-0048",
-      "serial_number": "SN-000048",
-      "location": "Server Room 1",
       "status": "Retired",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 49,
@@ -583,10 +487,8 @@
       "manufacturer": "Lenovo",
       "model": "ThinkSystem SR650",
       "tag": "TAG-0049",
-      "serial_number": "SN-000049",
-      "location": "Server Room 2",
       "status": "Active",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     },
     {
       "id": 50,
@@ -595,10 +497,8 @@
       "manufacturer": "Cisco",
       "model": "Nexus 9000",
       "tag": "TAG-0050",
-      "serial_number": "SN-000050",
-      "location": "Network Room",
       "status": "Maintenance",
-      "created_at": "2026-12-21T11:14:59.652Z"
+      "created_at": "2026-12-28T06:05:14.850Z"
     }
   ]
 }

@@ -15,8 +15,6 @@ type EquipmentExportRow = {
   manufacturer: string;
   model: string;
   tag: string;
-  serial_number: string;
-  location: string;
   status: string;
   created_at: Date;
 };
@@ -40,8 +38,6 @@ async function exportEquipment() {
         manufacturers.name AS manufacturer,
         models.name AS model,
         e.tag,
-        e.serial_number,
-        e.location,
         e.status,
         e.created_at
       FROM equipment e
