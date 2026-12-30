@@ -28,15 +28,6 @@ const exportEnvironment = loadEnvironment(
 const outputDirectory = path.resolve(serverDirectory, exportEnvironment.EQUIPMENT_OUTPUT_DIRECTORY);
 const outputFile = path.join(outputDirectory, exportEnvironment.EQUIPMENT_OUTPUT_FILE);
 
-function logExportError(context: string, error: unknown, fallbackMessage: string) {
-  console.error(context);
-  if (process.env.DEBUG_EXPORT_ERRORS === 'true') {
-    console.error(getErrorMessage(error));
-  } else {
-    console.error(fallbackMessage);
-  }
-}
-
 async function exportEquipment() {
   try {
     const result = await pool.query<EquipmentExportRow>(`
@@ -67,21 +58,13 @@ async function exportEquipment() {
     console.log(`Total equipment exported: ${result.rowCount}`);
     console.log(`Output file: ${outputFile}`);
   } catch (error) {
-    logExportError(
-      'Equipment export failed.',
-      error,
-      'Check the database connection and export path configuration.',
-    );
+    console.error('Equipment export failed:', getErrorMessage(error));
     process.exitCode = 1;
   } finally {
     try {
       await pool.end();
     } catch (error) {
-      logExportError(
-        'Database connection pool shutdown failed.',
-        error,
-        'Check that PostgreSQL is available and the connection settings are correct.',
-      );
+      console.error('Database connection pool shutdown failed:', getErrorMessage(error));
       process.exitCode = 1;
     }
   }
