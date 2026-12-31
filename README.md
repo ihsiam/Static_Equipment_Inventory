@@ -107,8 +107,6 @@ npm run export
 
 The seeder inserts manufacturers first, then manufacturer-specific models, then 50 deterministic equipment records referencing those models. It is safe to rerun: manufacturer/model conflicts and existing tags are skipped. The export destination is configured by `EQUIPMENT_OUTPUT_DIRECTORY` and `EQUIPMENT_OUTPUT_FILE`.
 
-The export script omits error details by default; set `DEBUG_EXPORT_ERRORS=true` to include them in logs while debugging.
-
 Start the frontend from the repository root:
 
 ```sh
