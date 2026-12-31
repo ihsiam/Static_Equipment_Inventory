@@ -10,6 +10,12 @@ A read-only equipment inventory with a React and TypeScript frontend. The fronte
 - Shows a detail panel for a selected equipment record.
 - Displays loading, error, and empty states.
 
+## Application Screenshot
+
+The screenshot shows the equipment inventory running with the seeded equipment list.
+
+![Static Equipment Inventory running application](docs/image/Screenshot%20From%202026-12-31%2011-47-00.png)
+
 ## Technologies
 
 - React, TypeScript, and Vite
@@ -211,7 +217,7 @@ Run the app with the exported data and check:
 To inspect database constraints and relationship counts:
 
 ```sh
-docker compose exec db psql -U "$DB_USER" -d "$DB_NAME"
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
 
 At the `psql` prompt, use `\d equipment`, `\d models`, and run the three-table join above. To verify constraints manually, attempt an equipment insert with an unsupported type/status or a serial number already present; PostgreSQL should reject each statement.
@@ -235,3 +241,23 @@ npm run typecheck
 ```
 
 Format project files with `npm run format` from the repository root. This command writes formatting changes.
+
+## Self-Evaluation — Static Equipment Inventory
+
+Scores below evaluate the project against the Phase 1 — Static Equipment Inventory criteria.
+
+| Dimension                                  |    Score (1–4) | Evidence                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------ | -------------: | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1 — Functionality                         |  4 — Exemplary | `server/src/scripts/seed.ts` generates 50 deterministic equipment records. The root `package.json` starts Vite with `npm start`; `src/App.tsx` loads and renders the data, and `src/features/equipment/components/EquipmentTable.tsx` opens a detail view from an equipment-name button. `src/features/equipment/components/EquipmentFilterBar.tsx` supports type, manufacturer, and live tag search. `src/App.tsx` and `EquipmentTable.tsx` render empty states for no records and no matching results. |
+| D2 — Code Quality & Architecture           | 3 — Proficient | `src/features/equipment/types/equipment.types.ts` exports the shared `Equipment` type, and a search of TypeScript source found no `any` types. `App.tsx`, `EquipmentFilterBar.tsx`, `EquipmentTable.tsx`, and `EquipmentDetailPanel.tsx` have distinct page, filter, table, and dialog responsibilities. The fetch service is isolated under `src/features/equipment/services/`, but not under the rubric's specified `src/api/`; ESLint passes with `npm run lint`.                                     |
+| D3 — Validation, Security & Error Handling |  4 — Exemplary | `server/src/scripts/seed.ts` uses parameterized SQL and `ON CONFLICT` for manufacturer, model, and equipment-tag inserts, making reruns non-duplicating. `server/src/config/database.ts` loads credentials from `.env`, and `server/src/config/environment.validation.ts` validates them. Database credentials are not in client-side code.                                                                                                                                                              |
+| D4 — Developer Experience (DX)             |  4 — Exemplary | The Setup and Initialize, seed, and export sections document `npm run seed` and `npm start`. Both `.env.example` and `server/.env.example` are tracked. The Application Screenshot section embeds the existing running-app screenshot.                                                                                                                                                                                                                                                                   |
+| D5 — Testing & Observability               |  4 — Exemplary | The Manual verification section provides four checklist scenarios. `src/App.test.tsx` uses React Testing Library to render the app and exercise filtering and dialog interactions.                                                                                                                                                                                                                                                                                                                       |
+
+**Total score:** 19/20
+
+**Ship bar:** 15/20, with no dimension below 3 — **Met** (lowest score: 3).
+
+**Reviewed by:** self
+
+**Date:** 2026-12-31
