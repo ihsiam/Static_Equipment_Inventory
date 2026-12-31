@@ -17,8 +17,6 @@ export const equipmentSchema = z.object({
   manufacturer: requiredTextSchema,
   model: requiredTextSchema,
   tag: requiredTextSchema,
-  serial_number: requiredTextSchema,
-  location: requiredTextSchema,
   status: equipmentStatusSchema,
   created_at: z.iso.datetime(),
 });

@@ -20,16 +20,14 @@ export function EquipmentTable({
             <th scope="col">Type</th>
             <th scope="col">Manufacturer</th>
             <th scope="col">Model</th>
-            <th scope="col">Serial number</th>
             <th scope="col">Tag</th>
-            <th scope="col">Location</th>
             <th scope="col">Status</th>
           </tr>
         </thead>
         <tbody>
           {equipment.length === 0 ? (
             <tr>
-              <td className="equipment-table__empty" colSpan={8} role="status">
+              <td className="equipment-table__empty" colSpan={6} role="status">
                 {emptyMessage}
               </td>
             </tr>
@@ -50,9 +48,7 @@ export function EquipmentTable({
                 <td>{item.type}</td>
                 <td>{item.manufacturer}</td>
                 <td>{item.model}</td>
-                <td>{item.serial_number}</td>
                 <td>{item.tag}</td>
-                <td>{item.location}</td>
                 <td>
                   <span className="equipment-status">
                     <span

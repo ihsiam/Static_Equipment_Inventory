@@ -15,8 +15,6 @@ const validEquipment: Equipment = {
   manufacturer: 'Dell',
   model: 'PowerEdge R750',
   tag: 'TAG-0001',
-  serial_number: 'SN-000001',
-  location: 'Data Center A',
   status: 'Active',
   created_at: '2026-12-21T11:14:59.652Z',
 };
@@ -29,7 +27,6 @@ const secondValidEquipment: Equipment = {
   manufacturer: 'Cisco',
   model: 'Nexus 9000',
   tag: 'TAG-0002',
-  serial_number: 'SN-000002',
   status: 'Maintenance',
 };
 

@@ -38,6 +38,8 @@ The JSON export joins all three tables and keeps the existing frontend contract:
 
 ## Setup
 
+Use a Node.js version supported by both packages' `engines` ranges. With nvm, run `nvm use` from the repository root to select the version in `.nvmrc`.
+
 ### Install project dependencies
 
 From the repository root:

@@ -9,8 +9,6 @@ const validEquipment = {
   manufacturer: 'Dell',
   model: 'PowerEdge R750',
   tag: 'TAG-0001',
-  serial_number: 'SN-000001',
-  location: 'Data Center A',
   status: 'Active',
   created_at: '2026-12-21T11:14:59.652Z',
 };
@@ -43,14 +41,7 @@ describe('parseEquipmentData', () => {
   });
 
   it('rejects required text fields that are empty or whitespace-only', () => {
-    const requiredTextFields = [
-      'name',
-      'manufacturer',
-      'model',
-      'tag',
-      'serial_number',
-      'location',
-    ] as const;
+    const requiredTextFields = ['name', 'manufacturer', 'model', 'tag'] as const;
 
     for (const field of requiredTextFields) {
       for (const value of ['', '   ']) {
@@ -62,7 +53,14 @@ describe('parseEquipmentData', () => {
 
   it('strips unknown properties from valid equipment records', () => {
     const result = parseEquipmentData({
-      equipment: [{ ...validEquipment, unexpected: 'value' }],
+      equipment: [
+        {
+          ...validEquipment,
+          serial_number: 'SN-000001',
+          location: 'Data Center A',
+          unexpected: 'value',
+        },
+      ],
     });
 
     expect(result).toEqual({ equipment: [validEquipment], skippedCount: 0 });

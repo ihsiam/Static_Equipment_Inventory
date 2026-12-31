@@ -1,5 +1,5 @@
-import type { EquipmentLoadResult } from '../types/equipment.types';
 import { frontendEnvironmentSchema } from '../../../config/environment.validation';
+import type { EquipmentLoadResult } from '../types/equipment.types';
 import { parseEquipmentData } from '../validation/equipment.parser';
 
 export async function fetchEquipment(): Promise<EquipmentLoadResult> {
