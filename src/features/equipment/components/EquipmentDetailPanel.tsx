@@ -48,15 +48,19 @@ export function EquipmentDetailPanel({ equipment, onClose }: EquipmentDetailPane
             const focusableElements = event.currentTarget.querySelectorAll<HTMLElement>(
               'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
             );
-            const firstElement = focusableElements[0];
-            const lastElement = focusableElements[focusableElements.length - 1];
+            const firstElement = focusableElements.item(0);
+            const lastElement = focusableElements.item(focusableElements.length - 1);
+
+            if (firstElement === null || lastElement === null) {
+              return;
+            }
 
             if (event.shiftKey && document.activeElement === firstElement) {
               event.preventDefault();
-              lastElement?.focus();
+              lastElement.focus();
             } else if (!event.shiftKey && document.activeElement === lastElement) {
               event.preventDefault();
-              firstElement?.focus();
+              firstElement.focus();
             }
           }}
         >

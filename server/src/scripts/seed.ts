@@ -98,6 +98,17 @@ async function seedDatabase() {
         throw new Error(`Model not found: ${model.manufacturer} ${model.name}`);
       }
 
+      const location = locations[i % locations.length];
+      const status = statuses[i % statuses.length];
+
+      if (location === undefined) {
+        throw new Error('No locations configured for equipment.');
+      }
+
+      if (status === undefined) {
+        throw new Error('No statuses configured for equipment.');
+      }
+
       await client.query(
         `INSERT INTO equipment (
           name,
@@ -116,8 +127,8 @@ async function seedDatabase() {
           modelId,
           `TAG-${String(i + 1).padStart(4, '0')}`,
           `SN-${String(i + 1).padStart(6, '0')}`,
-          locations[i % locations.length],
-          statuses[i % statuses.length],
+          location,
+          status,
         ],
       );
     }
